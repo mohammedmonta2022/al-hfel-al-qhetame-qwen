@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور البيان - عرض تقديمي</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+            padding: 40px;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        h1 {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            color: #ffd700;
+        }
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+        h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        p {
+            font-size: 1.8rem;
+            text-align: center;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            margin-top: 10px;
+        }
+        .icons-container {
+            display: flex;
+            gap: 60px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .icon-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        .icon-box:hover { transform: translateY(-10px); }
+        .icon { font-size: 4rem; margin-bottom: 15px; }
+        .projects-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .project-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 280px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: all 0.3s;
+        }
+        .project-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+        .points-list {
+            list-style: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .points-list li {
+            font-size: 1.6rem;
+            margin: 15px 0;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 250px;
+        }
+        .quran-verse {
+            font-size: 3.5rem;
+            text-align: center;
+            padding: 60px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 3px solid rgba(255, 215, 0, 0.4);
+            margin: 40px 0;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            line-height: 2;
+        }
+        .table-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+        .table-cell {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.4rem;
+            backdrop-filter: blur(5px);
+        }
+        .table-header {
+            background: rgba(255, 215, 0, 0.2);
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .mushaf-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+        .child-image { font-size: 8rem; margin: 20px 0; }
+        .team-name {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+        }
+        .closing-text { font-size: 2.5rem; line-height: 2; margin-top: 40px; }
+        .thank-you { font-size: 3rem; color: #ffd700; margin-top: 60px; }
+        .verse-box {
+            font-size: 2.8rem;
+            padding: 40px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        .diagram-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .diagram-item {
+            background: rgba(255,215,0,0.15);
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريحة 1 -->
+    <div class="slide active" id="slide1">
+        <div class="mushaf-light"></div>
+        <h1>فقرة نور البيان</h1>
+        <p class="subtitle">القراءة بالقرآن بمنهج نور البيان</p>
+    </div>
+
+    <!-- الشريحة 2 -->
+    <div class="slide" id="slide2">
+        <h1 style="font-size: 3rem;">باسم الله… والحمد لله…</h1>
+        <p class="subtitle" style="margin-top: 40px;">نصح بكم في رحلة مع نور البيان</p>
+    </div>
+
+    <!-- الشريحة 3 -->
+    <div class="slide" id="slide3">
+        <h2>منهج رائد في تعليم القراءة بالقرآن</h2>
+        <div class="icons-container">
+            <div class="icon-box">
+                <div class="icon">📖</div>
+                <h3>القراءة</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">✏️</div>
+                <h3>الكتابة</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">🎨</div>
+                <h3>الرسم العثماني</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريحة 4 -->
+    <div class="slide" id="slide4">
+        <h2>مشاريع نور البيان المتميزة</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="icon">👋</div>
+                <h3>وداعًا للتلقين</h3>
+            </div>
+            <div class="project-card">
+                <div class="icon">⭐</div>
+                <h3>أجود قرآني</h3>
+            </div>
+            <div class="project-card">
+                <div class="icon">🌟</div>
+                <h3>لغة أهل الجنة</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريحة 5 -->
+    <div class="slide" id="slide5">
+        <h1>مشروع "وداعًا للتلقين"</h1>
+        <div class="child-image">🧒📚</div>
+    </div>
+
+    <!-- الشريحة 6 -->
+    <div class="slide" id="slide6">
+        <h2>ماذا يدرس الطالب؟</h2>
+        <ul class="points-list">
+            <li>الحركات</li>
+            <li>المدود</li>
+            <li>التنوين</li>
+            <li>السكون</li>
+            <li>اللام الشمسية والقمرية</li>
+            <li>الشدة</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 7 -->
+    <div class="slide" id="slide7">
+        <h1>عرض 20 حالة لحرف الباء</h1>
+    </div>
+
+    <!-- الشريحة 8 -->
+    <div class="slide" id="slide8">
+        <h1>مشروع "أجود قرآني"</h1>
+    </div>
+
+    <!-- الشريحة 9 -->
+    <div class="slide" id="slide9">
+        <h2>ماذا ندرس؟</h2>
+        <ul class="points-list">
+            <li>أحكام الترتيل</li>
+            <li>متن تحفة الأطفال (حفظًا وشرحًا)</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 10 -->
+    <div class="slide" id="slide10">
+        <h2>ماذا تشمل التحفة؟</h2>
+        <div class="diagram-box">
+            <div class="diagram-item">أحكام النون الساكنة والتنوين</div>
+            <div class="diagram-item">أحكام الميم الساكنة</div>
+            <div class="diagram-item">أحكام اللام</div>
+            <div class="diagram-item">أحكام المدود</div>
+        </div>
+    </div>
+
+    <!-- الشريحة 11 -->
+    <div class="slide" id="slide11">
+        <h2>فريق التحفة</h2>
+        <div class="team-name">[اسم الفريق]</div>
+    </div>
+
+    <!-- الشريحة 12 -->
+    <div class="slide" id="slide12">
+        <h2>التطبيق العملي</h2>
+        <ul class="points-list">
+            <li>تهجي البسملة</li>
+            <li>استخراج المهارات من سورة الفاتحة</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 13 -->
+    <div class="slide" id="slide13">
+        <h1>مشروع "لغة أهل الجنة"</h1>
+    </div>
+
+    <!-- الشريحة 14 -->
+    <div class="slide" id="slide14">
+        <h2>ماذا ندرس؟</h2>
+        <div class="icons-container">
+            <div class="icon-box">
+                <div class="icon">📝</div>
+                <h3>أقسام الكلمة</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">1️⃣2️⃣</div>
+                <h3>المفرد والمثنى</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">👥</div>
+                <h3>الجموع</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">⚡</div>
+                <h3>الأفعال</h3>
+            </div>
+            <div class="icon-box">
+                <div class="icon">📜</div>
+                <h3>الجملة الاسمية والفعلية</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريحة 15 -->
+    <div class="slide" id="slide15">
+        <div class="mushaf-light" style="background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);"></div>
+        <div class="quran-verse">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</div>
+    </div>
+
+    <!-- الشريحة 16 -->
+    <div class="slide" id="slide16">
+        <h2>التهجي وصلاً ووقفًا مع أحكام القلقلة</h2>
+    </div>
+
+    <!-- الشريحة 17 -->
+    <div class="slide" id="slide17">
+        <h2>الشاهد</h2>
+        <div class="verse-box">"وأظهرن لام فعل..."</div>
+    </div>
+
+    <!-- الشريحة 18 -->
+    <div class="slide" id="slide18">
+        <h2>الإعراب</h2>
+        <div class="table-container">
+            <div class="table-cell table-header">الكلمة</div>
+            <div class="table-cell table-header">الإعراب</div>
+            <div class="table-cell">قُلْ</div>
+            <div class="table-cell">فعل أمر…</div>
+            <div class="table-cell">أَعُوذُ</div>
+            <div class="table-cell">فعل مضارع…</div>
+            <div class="table-cell">الباء</div>
+            <div class="table-cell">حرف جر</div>
+            <div class="table-cell">رَبِّ</div>
+            <div class="table-cell">اسم مجرور</div>
+            <div class="table-cell">الْفَلَقِ</div>
+            <div class="table-cell">مضاف إليه</div>
+        </div>
+    </div>
+
+    <!-- الشريحة 19 -->
+    <div class="slide" id="slide19">
+        <h2>خاتمة التحفة</h2>
+        <div class="team-name">[اسم الفريق]</div>
+    </div>
+
+    <!-- الشريحة 20 -->
+    <div class="slide" id="slide20">
+        <div class="mushaf-light"></div>
+        <h1>نور البيان…</h1>
+        <p class="closing-text">
+            نور في القراءة…<br>
+            نور في الفهم…<br>
+            نور في الإعراب
+        </p>
+    </div>
+
+    <!-- الشريحة 21 -->
+    <div class="slide" id="slide21">
+        <h1>شكرًا لكم</h1>
+        <p class="thank-you">والسلام عليكم ورحمة الله وبركاته</p>
+    </div>
+
+    <!-- التنقل -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">◀ السابق</button>
+        <button class="nav-btn" onclick="nextSlide()">التالي ▶</button>
+    </div>
+    <div class="slide-number" id="slideNumber">1 / 21</div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 21;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById('slide' + n).classList.add('active');
+            document.getElementById('slideNumber').textContent = n + ' / ' + totalSlides;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                prevSlide();
+            } else if (e.key === 'ArrowLeft') {
+                nextSlide();
+            }
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
